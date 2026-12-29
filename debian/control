@@ -1,0 +1,15 @@
+Source: synex-gtk-defaults
+Section: utils
+Priority: optional
+Maintainer: Synex Team <root@synex.ar>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://synex.ar
+
+Package: synex-gtk-defaults
+Architecture: all
+Description: GTK defaults for Synex
+ Synex GTK defaults for XFCE & MATE
+ .
+ Default GTK configuration according Synex branding.

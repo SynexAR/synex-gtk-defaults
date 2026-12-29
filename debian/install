@@ -1,0 +1,4 @@
+gtk.css etc/xdg/gtk-3.0
+gtk-4.0/gtk.css etc/xdg/gtk-4.0
+synex-gtk-defaults.desktop etc/xdg/autostart
+synex-gtk-defaults usr/lib/synex

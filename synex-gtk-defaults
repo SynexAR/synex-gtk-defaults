@@ -1,0 +1,23 @@
+#!/bin/bash
+#
+# Synex GTK Defaults
+# Copies GTK custom CSS from /etc/xdg/ to user config if not present
+#
+
+# GTK-3.0 only (GTK4 uses different theme structure)
+if [ ! -f "$HOME/.config/gtk-3.0/gtk.css" ]; then
+    if [ -f "/etc/xdg/gtk-3.0/gtk.css" ]; then
+        mkdir -p "$HOME/.config/gtk-3.0"
+        cp /etc/xdg/gtk-3.0/gtk.css "$HOME/.config/gtk-3.0/gtk.css"
+    fi
+fi
+
+# GTK-4.0 (accent libadwaita)
+if [ ! -f "$HOME/.config/gtk-4.0/gtk.css" ]; then
+    if [ -f "/etc/xdg/gtk-4.0/gtk.css" ]; then
+        mkdir -p "$HOME/.config/gtk-4.0"
+        cp /etc/xdg/gtk-4.0/gtk.css "$HOME/.config/gtk-4.0/gtk.css"
+    fi
+fi
+
+exit 0

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Synex GTK Defaults
+Comment=Apply Synex GTK customizations
+Exec=/usr/lib/synex/synex-gtk-defaults
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-Phase=Initialization

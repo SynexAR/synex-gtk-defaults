@@ -1,0 +1,31 @@
+synex-gtk-defaults (1.0.2-1) synex; urgency=medium
+
+  * gtk.css (GTK3): extend the Synex orange (#f8671a) accent override to the
+    remaining blue accents, written generically so it applies to any GTK3
+    theme (Adwaita, Orchis, ...), not only the XFCE one:
+    - highlighted items in context menus and popovers (menuitem, modelbutton)
+    - selection in icon views, lists, tree views and sidebars
+    - checked checkboxes and radio buttons (clear the theme's background-image
+      so the orange fill shows through)
+    - side indicator of the selected row in lists
+    - scrollbar slider
+    - underline of the active menubar item
+  * Add GTK4/libadwaita support: ship gtk-4.0/gtk.css overriding the accent
+    named colors (accent_color, accent_bg_color, accent_fg_color) to #f8671a.
+  * Deploy script: also copy gtk-4.0/gtk.css into the user's config when
+    missing, mirroring the existing GTK3 deployment.
+
+ -- Synex Team <root@synex.ar>  Thu, 04 Jun 2026 23:30:00 -0300
+
+synex-gtk-defaults (1.0.1-1) unstable; urgency=medium
+
+  * Fixed package title.
+
+ -- Synex Team <root@synex.ar>  Fri, 06 Mar 2026 14:00:00 -0300
+
+synex-gtk-defaults (1.0.0-1) unstable; urgency=medium
+
+  * Initial version.
+  * GTK 3.0 & 4.0 defaults according Synex branding.
+
+ -- Synex Team <root@synex.ar>  Sun, 11 Jan 2026 22:30:00 -0300

@@ -1,0 +1,489 @@
+/*
+ * Synex XFCE – Orchis Dark accent override (GTK3)
+ * Replaces Orchis blue accent (#3281EA and related shades) with Synex orange #f8671a.
+ * Place this file at: ~/.config/gtk-3.0/gtk.css
+ */
+
+/* Synex accent palette */
+@define-color synex_accent #f8671a;
+@define-color synex_accent_hover #f9732c; /* ~8% lighter */
+@define-color synex_accent_checked #fa955f; /* ~30% lighter */
+
+/* GTK named colors (for apps that use theme_* colors) */
+@define-color theme_selected_bg_color #f8671a;
+@define-color theme_unfocused_selected_bg_color #f8671a;
+@define-color budgie_tasklist_indicator_color_active #f8671a;
+/* (keep alpha similar to theme) */
+/* Original: rgba(44, 93, 160, 0.8075) */
+/* Synex:    rgba(248, 103, 26, 0.8075) */
+@define-color budgie_tasklist_indicator_color_active_window rgba(248, 103, 26, 0.8075);
+
+/* --- Orchis Dark rules that hardcode the blue accent --- */
+/* Everything below is copied from the theme and recolored to Synex orange. */
+
+@keyframes ripple-on-headerbar {
+    0% {
+        background-image: radial-gradient(circle, transparent 10%, transparent 0%);
+        background-size: 1000% 1000%;
+        background-position: center;
+    }
+    100% {
+        background-image: radial-gradient(circle, #f8671a 10%, transparent 0%);
+        background-size: 1000% 1000%;
+        background-position: center;
+    }
+}
+
+* {
+    -gtk-icon-style: regular;
+    -GtkPaned-handle-size: 1;
+    -GtkRange-slider-width: 16;
+    -GtkRange-trough-border: 0;
+    -GtkScrollbar-min-slider-length: 42;
+    -GtkWidget-text-handle-width: 20;
+    -GtkWidget-text-handle-height: 20;
+    -GtkDialog-button-spacing: 0;
+    -GtkDialog-action-area-border: 0;
+    outline: none;
+    caret-color: #f8671a;
+    -gtk-secondary-caret-color: #f8671a;
+}
+
+.nemo-window .view selection, .nemo-window .view:selected, .nautilus-window notebook > stack > box > overlay > grid > paned > scrolledwindow > viewport > treeview.view:selected, .thunar .view:selected, .xfce4-panel.background selection, .xfce4-panel.background:selected {
+    background-color: #f8671a;
+    color: white;
+}
+
+.nemo-window .nemo-window-pane widget.entry:selected, XfdesktopIconView.view:active, .caja-desktop.caja-canvas-item:active, .nautilus-desktop.nautilus-canvas-item:active {
+    background-color: #f8671a;
+    color: white;
+}
+
+.gtkstyle-fallback:selected {
+    background-color: #f8671a;
+    color: white;
+}
+
+.rubberband,
+rubberband {
+    background-color: rgba(248, 103, 26, 0.2);
+    border: 1px solid rgba(248, 103, 26, 0.5);
+}
+
+spinbutton.vertical:focus, spinbutton:focus:not(.vertical),
+entry:focus,
+searchentry:focus,
+combobox:focus box > button.combo,
+combobox:focus button,
+scale:focus slider,
+treeview entry.flat:focus,
+treeview entry:focus,
+treeview.view entry.flat:focus,
+treeview.view entry:focus,
+textview:focus,
+notebook > header > tabs > tab:checked,
+toolbar:focus,
+.frame button:focus,
+frame button:focus,
+progressbar progress,
+levelbar > trough > block.filled,
+levelbar > trough > block.high,
+levelbar > trough > block.low,
+levelbar > trough > block.full,
+levelbar > trough > block.empty.filled,
+levelbar > trough > block.empty.high,
+levelbar > trough > block.empty.low,
+levelbar > trough > block.empty.full,
+treeview.view.progressbar,
+.treeview.view.progressbar,
+progressbar > trough > progress,
+scale highlight,
+scale > trough > highlight,
+scale.horizontal highlight,
+scale.vertical highlight,
+scale.horizontal > trough > highlight,
+scale.vertical > trough > highlight {
+    border-color: #f8671a;
+}
+
+spinbutton.vertical progress, spinbutton:not(.vertical) progress,
+entry progress,
+searchentry progress {
+    border-bottom: 2px solid #f8671a;
+    background-color: transparent;
+}
+
+.gedit-search-slider .linked:not(.vertical) > entry:focus {
+    box-shadow: inset 0 0 0 2px #f8671a;
+}
+
+actionbar > revealer > box .linked > button:checked:not(.suggested-action):not(.destructive-action), button:checked {
+    box-shadow: none;
+    background-color: #f8671a;
+    color: white;
+}
+
+button.suggested-action {
+    background-color: #f8671a;
+    color: white;
+    box-shadow: none;
+}
+
+button.suggested-action:hover {
+    box-shadow: inset 0 0 0 9999px transparent, 0 2px 2.4px -1px rgba(248, 103, 26, 0.2), 0 4px 3px 0 rgba(248, 103, 26, 0.14), 0 1px 6px 0 rgba(248, 103, 26, 0.12);
+}
+
+button.suggested-action:checked {
+    background-color: #fa955f;
+}
+
+button.suggested-action:checked:hover {
+    box-shadow: inset 0 0 0 9999px transparent, 0 3px 3px -3px rgba(248, 103, 26, 0.3), 0 2px 3px -1px rgba(248, 103, 26, 0.24), 0 2px 5px 0 rgba(248, 103, 26, 0.12);
+}
+
+button.suggested-action:focus {
+    box-shadow: 0 0 0 2px rgba(248, 103, 26, 0.35);
+}
+
+button.suggested-action.flat {
+    background-color: transparent;
+    color: #f8671a;
+}
+
+button.suggested-action.flat:checked {
+    background-color: rgba(248, 103, 26, 0.3);
+}
+
+/*********
+ * Links *
+ *********/
+*:link {
+    color: #f8671a;
+}
+
+/* visited stays purple (theme default) */
+*:visited {
+    color: #BA68C8;
+}
+
+cursor-handle {
+    color: #f8671a;
+    -gtk-icon-source: -gtk-recolor(url("assets/scalable/cursor-handle-symbolic.svg"));
+}
+
+:not(decoration):not(window):drop(active) {
+    caret-color: #f8671a;
+}
+
+stackswitcher:not(.vertical) > button:not(.suggested-action):not(.destructive-action):active {
+    box-shadow: inset 0 0 0 9999px alpha(#f8671a, 0.08);
+    background-image: radial-gradient(circle, alpha(#f8671a, 0.08) 10%, transparent 0%);
+}
+
+stackswitcher:not(.vertical) > button:not(.suggested-action):not(.destructive-action):checked {
+    background-color: #f8671a;
+    color: white;
+}
+
+switch:checked slider {
+    background-color: #f8671a;
+    color: #f8671a;
+}
+
+.titlebar.selection-mode {
+    transition: background-color 0.1ms 225ms, color 75ms cubic-bezier(0, 0, 0.2, 1);
+    animation: ripple-on-headerbar 225ms cubic-bezier(0, 0, 0.2, 1);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.2);
+    background-color: #f8671a;
+    color: white;
+}
+
+.titlebar .selection-mode {
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.2);
+    background-color: #f8671a;
+}
+
+@keyframes needs-attention {
+    from {
+        background-image: -gtk-gradient(radial, center center, 0, center center, 0.001, to(#f8671a), to(transparent));
+    }
+    to {
+        background-image: -gtk-gradient(radial, center center, 0, center center, 0.5, to(#f8671a), to(transparent));
+    }
+}
+
+button.link:link,
+button.link:link:focus,
+button.link:link:hover,
+button.link:link:active,
+button.link:visited,
+button.link:visited:focus,
+button.link:visited:hover,
+button.link:visited:active {
+    color: #f8671a;
+}
+
+stacksidebar.sidebar row:selected {
+    background-color: alpha(currentColor, 0.1);
+    color: #f8671a;
+    font-weight: 500;
+}
+
+placessidebar.sidebar row:selected {
+    background-color: alpha(currentColor, 0.1);
+    color: #f8671a;
+    font-weight: 500;
+}
+
+placessidebar.sidebar row:selected image.sidebar-icon {
+    color: #f8671a;
+}
+
+placessidebar.sidebar row.sidebar-new-bookmark-row {
+    color: #f8671a;
+}
+
+placessidebar.sidebar row.sidebar-new-bookmark-row image.sidebar-icon {
+    color: #f8671a;
+}
+
+button.emoji-section:checked {
+    color: #f8671a;
+}
+
+treeview.view.progressbar {
+    border-bottom: 6px solid #f8671a;
+    box-shadow: none;
+    background-color: transparent;
+    background-image: none;
+}
+
+treeview.view button.dnd,
+treeview.view header.button.dnd {
+    padding: 2px 6px;
+    border-style: none solid solid;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    box-shadow: none;
+    background-color: #2C2C2C;
+    background-clip: border-box;
+    color: #f8671a;
+}
+
+treeview.view acceleditor > label {
+    background-color: #f8671a;
+}
+
+.thunar statusbar button {
+    color: #f8671a;
+}
+
+window.background.chromium > button {
+    color: #f8671a;
+}
+
+window.background.chromium spinner {
+    color: #f8671a;
+}
+
+window.background.chromium treeview.view.cell:selected:focus {
+    background-color: #f8671a;
+    color: white;
+}
+
+#MozillaGtkWidget > widget text:selected {
+background-color: #f8671a;
+color: white;
+}
+
+/* infobar action hover (theme used #1b73e8) */
+infobar.action:hover > revealer > box, infobar.question:hover > revealer > box {
+    background-color: #f8671a;
+}
+
+/* Music side panel selection */
+.side-panel .view:selected {
+    background-image: image(#f8671a);
+}
+
+.side-panel .view:selected:hover {
+    background-image: image(#f9732c);
+}
+
+/* Pathbar underline (theme used #3281EA) */
+.caja-pathbar button,
+.path-bar.linked:not(.vertical) > button {
+    padding-left: 6px;
+    padding-right: 6px;
+    border-image: radial-gradient(circle closest-corner at center calc(100% - 1px), #f8671a 0%, transparent 0%) 0 0 0/0 0 0px;
+    border-radius: 12px;
+}
+
+.caja-pathbar button:checked,
+.path-bar.linked:not(.vertical) > button:checked {
+    border-image: radial-gradient(circle closest-corner at center calc(100% - 1px), #f8671a 100%, transparent 0%) 0 0 2/0 0 2px;
+}
+
+/* Nautilus sidebar hover/selected accents */
+.nautilus-window.background.csd placessidebar > viewport.frame > list > row.activatable:hover image.sidebar-icon,
+.nautilus-window.background.csd placessidebar > viewport.frame > list > row.activatable:hover label.sidebar-label {
+    color: #f8671a;
+}
+
+.nautilus-window.background.csd placessidebar > viewport.frame > list > row.activatable:selected image.sidebar-icon,
+.nautilus-window.background.csd placessidebar > viewport.frame > list > row.activatable:selected label.sidebar-label {
+    color: #f8671a;
+}
+
+.nautilus-window.background.csd placessidebar > viewport.frame > list > row.activatable:selected button.sidebar-button {
+    color: #f8671a;
+}
+
+/* Nemo disk-full fg */
+.places-treeview {
+    -NemoPlacesTreeView-disk-full-bg-color: #646464;
+    -NemoPlacesTreeView-disk-full-fg-color: #f8671a;
+    -NemoPlacesTreeView-disk-full-bar-width: 2px;
+    -NemoPlacesTreeView-disk-full-bar-radius: 0;
+    -NemoPlacesTreeView-disk-full-bottom-padding: 1px;
+    -NemoPlacesTreeView-disk-full-max-length: 80px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+/* LightDM GTK+ Greeter buttonbox accent */
+#buttonbox_frame button:not(:disabled) {
+color: #f8671a;
+}
+
+/* Synex accent — XFCE desktop icon selection (xfdesktop) */
+XfdesktopIconView.view:selected,
+XfdesktopIconView.view:active,
+XfdesktopIconView.view:checked {
+    background-color: #f8671a;
+    color: #ffffff;
+}
+
+/* (Opcional) “rubberband” al arrastrar selección en el escritorio */
+XfdesktopIconView.view .rubberband,
+XfdesktopIconView.view rubberband {
+    border: 1px solid #f8671a;
+    background-color: alpha(#f8671a, 0.30);
+}
+
+/* Text selection */
+textview text selection,
+entry selection,
+label selection,
+.view text selection,
+selection {
+    background-color: #f8671a;
+    color: #ffffff;
+}
+
+/* Entry focus border */
+entry:focus,
+searchentry:focus,
+.entry:focus {
+    border-color: #f8671a;
+    box-shadow: 0 0 0 1px #f8671a;
+    outline-color: #f8671a;
+}
+
+/* Spinbutton focus */
+spinbutton:focus {
+    border-color: #f8671a;
+    box-shadow: 0 0 0 1px #f8671a;
+}
+
+/* MATE/Caja - Selección de iconos en escritorio */
+.caja-desktop.caja-canvas-item:selected,
+.caja-desktop.caja-canvas-item:active {
+    background-color: rgba(248, 103, 26, 0.7);
+}
+
+/* Caja - Selección de iconos en ventana (icon view) */
+.caja-navigation-window .view:selected,
+.caja-navigation-window iconview:selected,
+.caja-notebook .view:selected,
+.caja-notebook iconview:selected {
+    background-color: #f8671a;
+}
+
+/* Caja - Celdas seleccionadas (list view también) */
+.caja-navigation-window .view.cell:selected,
+.caja-navigation-window .cell:selected {
+    background-color: #f8671a;
+}
+
+/* Menús contextuales / popup — ítem resaltado */
+menu menuitem:hover,
+menubar menuitem:hover,
+menuitem:hover,
+menuitem:selected,
+menu menuitem:selected {
+    box-shadow: inset 0 -2px #f8671a;
+    background-color: #f8671a;
+    color: #ffffff;
+}
+
+/* Menús tipo popover (GTK 3.20+) */
+popover.menu modelbutton:hover,
+modelbutton:hover {
+    background-color: #f8671a;
+    color: #ffffff;
+}
+
+/* Selección genérica en vistas, listas y sidebars — cualquier app GTK3 */
+.view:selected,
+.view:selected:focus,
+.view text:selected,
+iconview:selected,
+iconview:selected:focus,
+iconview .cell:selected,
+treeview.view:selected,
+treeview.view:selected:focus,
+list row:selected,
+listbox row:selected,
+flowboxchild:selected,
+.sidebar row:selected {
+    background-color: #f8671a;
+    color: #ffffff;
+}
+
+
+/* Checkboxes y radios marcados */
+check:checked,
+check:checked:hover,
+radio:checked,
+radio:checked:hover,
+checkbutton:checked check,
+radiobutton:checked radio {
+    background-image: none;
+    background-color: #f8671a;
+    border-color: #f8671a;
+    color: #ffffff;
+}
+
+/* Scrollbar */
+scrollbar slider,
+scrollbar slider:hover,
+scrollbar slider:active {
+    background-color: #f8671a;
+}
+
+/* Pestañas base */
+notebook > header > tabs > tab:checked {
+    border-bottom-color: #f8671a;
+}
+
+/* pcmanfm: pestañas arriba → línea abajo */
+notebook header.top tab:checked {
+    box-shadow: inset 0 -3px #f8671a;
+}
+
+/* tint2conf: pestañas a la izquierda → línea a la derecha */
+notebook header.left tab:checked {
+    box-shadow: inset -3px 0 #f8671a;
+}
